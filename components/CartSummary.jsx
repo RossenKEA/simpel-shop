@@ -12,24 +12,33 @@ export default function CartSummary() {
   );
 
   return (
-    <aside style={{ border: "2px solid #6aa6ff", padding: "1rem", borderRadius: "10px" }}>
-      <h2>Kurv</h2>
+    <aside className="cart-box">
+  <h2>Kurv</h2>
 
-      {cart.length === 0 ? (
-        <p>Kurven er tom</p>
-      ) : (
-        <>
-          {cart.map((item) => (
-            <div key={item.id} style={{ marginBottom: "0.75rem" }}>
-              <p>{item.title}</p>
-              <p>{item.quantity} x {item.price} kr.</p>
-            </div>
-          ))}
+  {cart.length === 0 ? (
+    <p>Kurven er tom</p>
+  ) : (
+    <>
+      {cart.map((item) => (
+        <div key={item.id} className="cart-item">
+          <div className="cart-row">
+            <strong>{item.title}</strong>
+            <span>{item.quantity}x</span>
+          </div>
+          <div className="cart-row">
+            <span>{item.price} kr.</span>
+            <span>{item.price * item.quantity} kr.</span>
+          </div>
+        </div>
+      ))}
 
-          <h3>Total: {total.toFixed(2)} kr.</h3>
-          <Link href="/payment">Gå til betaling</Link>
-        </>
-      )}
-    </aside>
+      <div className="cart-total">Total: {total.toFixed(2)} kr.</div>
+
+      <Link href="/payment" className="btn btn-primary btn-full">
+        Gå til betaling
+      </Link>
+    </>
+  )}
+</aside>
   );
 }

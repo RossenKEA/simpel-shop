@@ -3,13 +3,20 @@ import Navbar from "@/components/Navbar";
 
 export default function HomePage() {
   return (
-    <main style={{ padding: "2rem" }}>
-      <Navbar />
+    <main className="page">
+  <Navbar />
 
-      <section style={{ marginTop: "2rem" }}>
-        <h1>Lorem Ipsum</h1>
-        <Link href="/products">Se produkter</Link>
-      </section>
-    </main>
+  <section className="hero card">
+    <div className="hero-content">
+      <h1>Find dit næste drømmekøb</h1>
+      <p>
+        Søg produkter, opdag nye ting, og tilføj varer til din kurv med et simpelt shoppingflow.
+      </p>
+      <Link href="/products" className="btn btn-primary">
+        Se produkter
+      </Link>
+    </div>
+  </section>
+</main>
   );
 }

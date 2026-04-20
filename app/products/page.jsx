@@ -29,49 +29,65 @@ export default async function ProductsPage({ searchParams }) {
   const products = data.products || [];
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <Navbar />
+    <main className="page">
+  <Navbar />
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: "2rem", marginTop: "2rem" }}>
-        <section>
-          <form style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
-            <select name="category" defaultValue={category}>
-              <option value="">Alle kategorier</option>
-              {categories.map((cat) => (
-                <option key={cat.slug} value={cat.slug}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-
-            <input
-              type="text"
-              name="q"
-              placeholder="Søg i alle produkter"
-              defaultValue={q}
-            />
-
-            <button type="submit">Søg</button>
-            <Link href="/products">Nulstil</Link>
-          </form>
-
-          <p>{products.length} items</p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "1rem",
-            }}
-          >
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+  <div className="layout">
+    <section className="products-panel card">
+      <div className="filters">
+        <form>
+          <select name="category" defaultValue={category} className="select">
+            <option value="">Alle kategorier</option>
+            {categories.map((cat) => (
+              <option key={cat.slug} value={cat.slug}>
+                {cat.name}
+              </option>
             ))}
-          </div>
-        </section>
+          </select>
+        </form>
 
-        <CartSummary />
+        <form className="filters">
+  <select name="category" defaultValue={category} className="select">
+    <option value="">Alle kategorier</option>
+    {categories.map((cat) => (
+      <option key={cat.slug} value={cat.slug}>
+        {cat.name}
+      </option>
+    ))}
+  </select>
+
+  <div className="search-form">
+    <input
+      type="text"
+      name="q"
+      placeholder="Søg i alle produkter"
+      defaultValue={q}
+      className="input"
+    />
+    <button type="submit" className="btn btn-primary">
+      Søg
+    </button>
+  </div>
+
+  <Link href="/products" className="btn">
+    Nulstil
+  </Link>
+</form>
+
+
       </div>
-    </main>
+
+      <p className="results-count">{products.length} items</p>
+
+      <div className="product-grid">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </section>
+
+    <CartSummary />
+  </div>
+</main>
   );
 }

@@ -10,35 +10,56 @@ export default async function ProductDetailsPage({ params }) {
 
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <Navbar />
+    <main className="page">
+  <Navbar />
 
-      <div style={{ marginTop: "2rem" }}>
-        <Link href="/products">{"< Tilbage"}</Link>
-      </div>
+  <div className="detail-wrap">
+    <section className="detail-main card">
+      <Link href="/products" className="back-link">
+        &lt; Tilbage
+      </Link>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: "2rem", marginTop: "2rem" }}>
-        <section style={{ display: "flex", gap: "2rem" }}>
-          <div>
-            <img
-              src={product.thumbnail}
-              alt={product.title}
-              style={{ width: 300, height: 300, objectFit: "cover" }}
-            />
+      <div className="detail-content">
+        <div>
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="detail-image"
+          />
+
+          {product.images?.length > 0 && (
+            <div className="thumb-row">
+              {product.images.slice(0, 3).map((img) => (
+                <img
+                  key={img}
+                  src={img}
+                  alt={product.title}
+                  className="thumb-small"
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <h1 className="detail-title">{product.title}</h1>
+          <p className="detail-description">{product.description}</p>
+
+          <div className="detail-info">
+            <div className="price">Pris: {product.price} kr.</div>
+            <div className="rating">Rating: {product.rating} / 5</div>
+            <div className="stock">Lager: {product.stock}</div>
+            <div>Mærke: {product.brand}</div>
+            <div>Kategori: {product.category}</div>
           </div>
 
-          <div>
-            <h1>{product.title}</h1>
-            <p>{product.description}</p>
-            <p>Pris: {product.price} kr.</p>
-            <p>Rating: {product.rating}</p>
-            <p>Lager: {product.stock}</p>
-            <AddToCartButton product={product} />
-          </div>
-        </section>
-
-        <CartSummary />
+          <AddToCartButton product={product} />
+        </div>
       </div>
-    </main>
+    </section>
+
+    <CartSummary />
+  </div>
+</main>
   );
 }

@@ -13,38 +13,54 @@ export default function PaymentPage() {
   );
 
   return (
-    <main style={{ padding: "2rem" }}>
-      <Navbar />
+    <main className="page">
+  <Navbar />
 
-      <section style={{ marginTop: "2rem" }}>
-        {cart.length === 0 ? (
-          <p>Kurven er tom.</p>
-        ) : (
-          <>
-            {cart.map((item) => (
-              <div key={item.id} style={{ marginBottom: "1.5rem" }}>
-                <img
-                  src={item.thumbnail}
-                  alt={item.title}
-                  style={{ width: 80, height: 80, objectFit: "cover" }}
-                />
-                <h3>{item.title}</h3>
-                <p>{item.quantity} x {item.price} kr.</p>
+  <section className="payment-box card">
+    {cart.length === 0 ? (
+      <div className="center">
+        <h2>Kurven er tom</h2>
+        <p>Tilføj nogle produkter først.</p>
+      </div>
+    ) : (
+      <>
+        {cart.map((item) => (
+          <div key={item.id} className="payment-item">
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              className="payment-thumb"
+            />
+
+            <div style={{ flex: 1 }}>
+              <strong>{item.title}</strong>
+              <div className="stock">
+                {item.quantity} x {item.price} kr.
               </div>
-            ))}
+            </div>
 
-            <h2>I alt: {total.toFixed(2)} kr.</h2>
-            <button
-              onClick={() => {
-                alert("Fake betaling gennemført");
-                clearCart();
-              }}
-            >
-              Betal nu
-            </button>
-          </>
-        )}
-      </section>
-    </main>
+            <strong>{item.quantity * item.price} kr.</strong>
+          </div>
+        ))}
+
+        <div className="payment-total">
+          I alt at betale: {total.toFixed(2)} kr.
+        </div>
+
+        <div className="center">
+          <button
+            className="btn btn-accent"
+            onClick={() => {
+              alert("Fake betaling gennemført");
+              clearCart();
+            }}
+          >
+            Betal nu
+          </button>
+        </div>
+      </>
+    )}
+  </section>
+</main>
   );
 }

@@ -7,22 +7,26 @@ export default function ProductCard({ product }) {
   const addToCart = useCartStore((state) => state.addToCart);
 
   return (
-    <article style={{ border: "2px solid #e58b3a", padding: "1rem", borderRadius: "10px" }}>
-      <Link href={`/products/${product.id}`}>
-        <img
-          src={product.thumbnail}
-          alt={product.title}
-          style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }}
-        />
-      </Link>
+    <article className="product-card">
+  <Link href={`/products/${product.id}`} className="product-thumb-wrap">
+    <img
+      src={product.thumbnail}
+      alt={product.title}
+      className="product-thumb"
+    />
+    {product.stock < 10 && <span className="badge">Low stock</span>}
+  </Link>
 
-      <h3>{product.title}</h3>
-      <p>{product.price} kr.</p>
-      <p>Lager: {product.stock}</p>
+  <div className="product-title">{product.title}</div>
 
-      <button onClick={() => addToCart(product)}>
-        Læg i kurv
-      </button>
-    </article>
+  <div className="product-meta">
+    <span className="price">{product.price} kr.</span>
+    <span className="stock">Lager: {product.stock}</span>
+  </div>
+
+  <button className="btn btn-accent" onClick={() => addToCart(product)}>
+    Læg i kurv
+  </button>
+</article>
   );
 }
