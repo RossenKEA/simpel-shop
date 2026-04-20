@@ -14,7 +14,7 @@ export default function ProductCard({ product }) {
       alt={product.title}
       className="product-thumb"
     />
-    {product.stock < 10 && <span className="badge">Low stock</span>}
+    {product.stock < 10 && <span className="badge">Få tilbage</span>}
   </Link>
 
   <div className="product-title">{product.title}</div>
