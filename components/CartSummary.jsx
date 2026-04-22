@@ -19,18 +19,20 @@ export default function CartSummary() {
     <p>Kurven er tom</p>
   ) : (
     <>
-      {cart.map((item) => (
-        <div key={item.id} className="cart-item">
-          <div className="cart-row">
-            <strong>{item.title}</strong>
-            <span>{item.quantity}x</span>
+      <div className="cart-items-scroll">
+        {cart.map((item) => (
+          <div key={item.id} className="cart-item">
+            <div className="cart-row">
+              <strong>{item.title}</strong>
+              <span>{item.quantity}x</span>
+            </div>
+            <div className="cart-row">
+              <span>{item.price} kr.</span>
+              <span>{item.price * item.quantity} kr.</span>
+            </div>
           </div>
-          <div className="cart-row">
-            <span>{item.price} kr.</span>
-            <span>{item.price * item.quantity} kr.</span>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
       <div className="cart-total">Total: {total.toFixed(2)} kr.</div>
 
