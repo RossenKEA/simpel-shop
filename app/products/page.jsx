@@ -1,13 +1,13 @@
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import CartSummary from "@/components/CartSummary";
+import Filters from "@/components/Filters";
 import {
   getCategories,
   getProducts,
   getProductsByCategory,
   searchProducts,
 } from "@/lib/api";
-import Link from "next/link";
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
@@ -34,48 +34,7 @@ export default async function ProductsPage({ searchParams }) {
 
   <div className="layout">
     <section className="products-panel card">
-      <div className="filters">
-        <form>
-          <select name="category" defaultValue={category} className="select">
-            <option value="">Alle kategorier</option>
-            {categories.map((cat) => (
-              <option key={cat.slug} value={cat.slug}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-        </form>
-
-        <form className="filters">
-  <select name="category" defaultValue={category} className="select">
-    <option value="">Alle kategorier</option>
-    {categories.map((cat) => (
-      <option key={cat.slug} value={cat.slug}>
-        {cat.name}
-      </option>
-    ))}
-  </select>
-
-  <div className="search-form">
-    <input
-      type="text"
-      name="q"
-      placeholder="Søg i alle produkter"
-      defaultValue={q}
-      className="input"
-    />
-    <button type="submit" className="btn btn-primary">
-      Søg
-    </button>
-  </div>
-
-  <Link href="/products" className="btn">
-    Nulstil
-  </Link>
-</form>
-
-
-      </div>
+      <Filters categories={categories} category={category} q={q} />
 
       <p className="results-count">{products.length} items</p>
 
